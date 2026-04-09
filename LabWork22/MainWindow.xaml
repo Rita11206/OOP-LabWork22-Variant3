@@ -1,0 +1,41 @@
+﻿<Window x:Class="LabWork22.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Багатовіконний WPF Редактор (Лаб 22)" Height="450" Width="850">
+
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Open" Executed="Open_Executed" />
+        <CommandBinding Command="ApplicationCommands.Save" Executed="Save_Executed" />
+        <CommandBinding Command="ApplicationCommands.New" Executed="NewWindow_Executed" />
+    </Window.CommandBindings>
+
+    <DockPanel>
+        <ToolBar DockPanel.Dock="Top" Background="#F0F0F0">
+            <Button Command="ApplicationCommands.New" Content="Нове вікно" FontWeight="Bold" Foreground="Blue"/>
+            <Separator />
+            <Button Command="ApplicationCommands.Open" Content="Відкрити" />
+            <Button Command="ApplicationCommands.Save" Content="Зберегти" />
+            <Separator />
+
+            <ToggleButton Command="EditingCommands.ToggleBold" Name="btnBold" Content=" Ж " FontWeight="Bold" />
+            <ToggleButton Command="EditingCommands.ToggleItalic" Name="btnItalic" Content=" К " FontStyle="Italic" />
+            <ToggleButton Command="EditingCommands.ToggleUnderline" Name="btnUnderline">
+                <TextBlock TextDecorations="Underline" Text=" П "/>
+            </ToggleButton>
+            <Separator />
+
+            <ComboBox Name="cmbFontFamily" Width="150" SelectionChanged="cmbFontFamily_SelectionChanged" />
+            <ComboBox Name="cmbFontSize" Width="50" IsEditable="True" TextBoxBase.TextChanged="cmbFontSize_TextChanged" />
+            <Separator />
+
+            <Button Command="EditingCommands.AlignLeft" Content="Ліворуч" />
+            <Button Command="EditingCommands.AlignCenter" Content="По центру" />
+            <Button Command="EditingCommands.AlignRight" Content="Праворуч" />
+            <Separator />
+
+            <Button Click="InsertImage_Click" Content="🖼 Додати фото" FontWeight="Bold" Foreground="DarkGreen" />
+        </ToolBar>
+
+        <RichTextBox Name="rtbEditor" SelectionChanged="rtbEditor_SelectionChanged" AcceptsTab="True" Padding="10" />
+    </DockPanel>
+</Window>
